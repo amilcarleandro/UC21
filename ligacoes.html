@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<!--
+    uc21/ligacoes.html — Ligações e Âncoras
+    =========================================================
+    UC 21 — Tarefa: Estabelece ligações entre ficheiros e
+                    entre pontos do mesmo documento ou de
+                    documentos diferentes
+    Demonstra: <a href>, mailto, tel, target, âncoras (#id),
+               links absolutos e relativos
+    Projeto: RVCC.LAB | Autor: Amílcar | Abril 2026
+-->
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ligações e Âncoras — UC21 | RVCC.LAB</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">🖥️ RVCC<span class="badge-lab">UC21</span></a>
+    <ul class="navbar-nav">
+        <li><a href="index.html">🏠 Início</a></li>
+        <li><a href="formatacao.html">Formatação</a></li>
+        <li><a href="ligacoes.html" class="ativo">Ligações</a></li>
+        <li><a href="multimedia.html">Multimédia</a></li>
+        <li><a href="tabelas_listas.html">Tabelas</a></li>
+        <li><a href="iframe.html">iFrames</a></li>
+        <li><a href="mapa.html">Mapa</a></li>
+    </ul>
+</nav>
+
+<main>
+    <div class="page-header">
+        <h1>Ligações e Âncoras em HTML</h1>
+        <div class="breadcrumb">
+            <a href="index.html">Início</a> ›
+            <a href="index.html">UC21</a> › Ligações e Âncoras
+        </div>
+    </div>
+
+    <!-- Índice de secções — âncoras internas -->
+    <div class="card">
+        <span class="demo-label">Índice — Âncoras na Mesma Página</span>
+        <p>
+            As âncoras permitem navegar para secções específicas da mesma página
+            usando o atributo <code>id</code> no destino e <code>href="#id"</code> na ligação.
+        </p>
+        <nav aria-label="Índice de secções">
+            <ul class="lista-std">
+                <li><a href="#sec-entre-ficheiros">1. Ligações entre Ficheiros</a></li>
+                <li><a href="#sec-ancora">2. Âncoras na Mesma Página</a></li>
+                <li><a href="#sec-outros-docs">3. Ligações para Outros Documentos</a></li>
+                <li><a href="#sec-especiais">4. Ligações Especiais (mailto, tel)</a></li>
+                <li><a href="#sec-target">5. Atributo target</a></li>
+                <li><a href="#sec-topo">6. Voltar ao Topo</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 1 — LIGAÇÕES ENTRE FICHEIROS
+    =================================================================== -->
+    <div class="card" id="sec-entre-ficheiros">
+        <span class="demo-label">1. Ligações Entre Ficheiros</span>
+        <p>
+            Uma ligação entre ficheiros usa <code>href</code> com um caminho relativo ou absoluto.
+        </p>
+
+        <div class="demo-box">
+            <h4>Ligações relativas (caminho relativo ao ficheiro actual)</h4>
+            <ul class="lista-std">
+                <li><a href="formatacao.html">→ formatacao.html</a> (mesmo directório)</li>
+                <li><a href="multimedia.html">→ multimedia.html</a> (mesmo directório)</li>
+                <li><a href="tabelas_listas.html">→ tabelas_listas.html</a></li>
+                <li><a href="iframe.html">→ iframe.html</a></li>
+                <li><a href="mapa.html">→ mapa.html</a></li>
+            </ul>
+
+            <h4 class="mt-2">Ligações para directório pai (../ sobe um nível)</h4>
+            <ul class="lista-std">
+                <li><a href="index.html">→ ../index.php</a> (Dashboard — directório pai)</li>
+                <li><a href="#">→ ../maquinas.php</a></li>
+                <li><a href="../uc22/index.html">→ ../uc22/index.html</a> (outra secção)</li>
+            </ul>
+
+            <h4 class="mt-2">Ligações absolutas (a partir da raiz do site)</h4>
+            <ul class="lista-std">
+                <li><a href="index.html">→ /index.php</a> (raiz do servidor)</li>
+                <li><a href="#">→ /maquinas.php</a></li>
+                <li><a href="/grupos.php">→ /grupos.php</a></li>
+            </ul>
+        </div>
+
+        <pre><code>&lt;!-- Ligação relativa --&gt;
+&lt;a href="formatacao.html"&gt;Formatação&lt;/a&gt;
+
+&lt;!-- Subir um nível --&gt;
+&lt;a href="index.html"&gt;Início&lt;/a&gt;
+
+&lt;!-- Ligação absoluta (raiz do servidor) --&gt;
+&lt;a href="#"&gt;Máquinas&lt;/a&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 2 — ÂNCORAS NA MESMA PÁGINA
+    =================================================================== -->
+    <div class="card" id="sec-ancora">
+        <span class="demo-label">2. Âncoras na Mesma Página</span>
+        <p>
+            Para navegar para um ponto específico da mesma página, define-se um
+            <code>id</code> no elemento de destino e usa-se <code>href="#id"</code>.
+        </p>
+
+        <div class="demo-box">
+            <h4>Ligações de âncora (este documento)</h4>
+            <ul class="lista-std">
+                <li><a href="#sec-entre-ficheiros">↑ Ir para Secção 1 — Ligações entre Ficheiros</a></li>
+                <li><a href="#sec-outros-docs">↓ Ir para Secção 3 — Outros Documentos</a></li>
+                <li><a href="#sec-topo">↑ Voltar ao Topo</a></li>
+            </ul>
+        </div>
+
+        <pre><code>&lt;!-- Definir o ponto de destino --&gt;
+&lt;h2 id="secao-destino"&gt;Título da Secção&lt;/h2&gt;
+
+&lt;!-- Ligação para esse ponto --&gt;
+&lt;a href="#secao-destino"&gt;Ir para esta Secção&lt;/a&gt;
+
+&lt;!-- Âncora no topo da página --&gt;
+&lt;body id="topo"&gt;
+...
+&lt;a href="#topo"&gt;Voltar ao Topo&lt;/a&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 3 — LIGAÇÕES PARA OUTROS DOCUMENTOS
+    =================================================================== -->
+    <div class="card" id="sec-outros-docs">
+        <span class="demo-label">3. Ligações Para Outros Documentos</span>
+        <p>
+            É possível criar uma âncora que aponta para um ponto específico
+            <strong>noutro ficheiro</strong> combinando caminho e âncora.
+        </p>
+
+        <div class="demo-box">
+            <ul class="lista-std">
+                <li>
+                    <a href="tabelas_listas.html#sec-tabela">
+                        → tabelas_listas.html#sec-tabela
+                    </a>
+                    — abre a secção de tabelas directamente
+                </li>
+                <li>
+                    <a href="/docs/DATABASE.md">
+                        → /docs/DATABASE.md
+                    </a>
+                    — ficheiro de documentação
+                </li>
+            </ul>
+        </div>
+
+        <pre><code>&lt;!-- Ligação para âncora noutro documento --&gt;
+&lt;a href="tabelas_listas.html#sec-tabela"&gt;Ver Tabelas&lt;/a&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 4 — LIGAÇÕES ESPECIAIS
+    =================================================================== -->
+    <div class="card" id="sec-especiais">
+        <span class="demo-label">4. Ligações Especiais</span>
+
+        <div class="demo-box">
+            <h4>mailto — Abrir cliente de e-mail</h4>
+            <p>
+                <a href="mailto:admin@rvcc.lab">📧 admin@rvcc.lab</a>
+                &nbsp;|&nbsp;
+                <a href="mailto:suporte@rvcc.lab?subject=Pedido%20de%20Suporte&amp;body=Olá">
+                    📧 suporte@rvcc.lab (com assunto)
+                </a>
+            </p>
+
+            <h4 class="mt-2">tel — Iniciar chamada telefónica</h4>
+            <p>
+                <a href="tel:+351210000000">📞 +351 21 000 00 00</a>
+            </p>
+
+            <h4 class="mt-2">download — Transferir ficheiro</h4>
+            <p>
+                <a href="/sql/03_insert_data.sql" download="rvcclab_dados.sql">
+                    📥 Transferir script SQL de dados
+                </a>
+            </p>
+        </div>
+
+        <pre><code>&lt;!-- E-mail --&gt;
+&lt;a href="mailto:admin@rvcc.lab"&gt;Enviar e-mail&lt;/a&gt;
+
+&lt;!-- Telefone --&gt;
+&lt;a href="tel:+351210000000"&gt;Ligar&lt;/a&gt;
+
+&lt;!-- Download --&gt;
+&lt;a href="ficheiro.sql" download="nome_guardado.sql"&gt;Transferir&lt;/a&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 5 — ATRIBUTO TARGET
+    =================================================================== -->
+    <div class="card" id="sec-target">
+        <span class="demo-label">5. Atributo target</span>
+        <p>
+            O atributo <code>target</code> controla onde a página de destino é aberta.
+        </p>
+
+        <table>
+            <thead>
+                <tr><th>Valor de <code>target</code></th><th>Comportamento</th><th>Exemplo</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>_self</code> (padrão)</td>
+                    <td>Abre na mesma aba/janela</td>
+                    <td><a href="formatacao.html" target="_self">mesma aba</a></td>
+                </tr>
+                <tr>
+                    <td><code>_blank</code></td>
+                    <td>Abre numa nova aba</td>
+                    <td>
+                        <!-- rel="noopener noreferrer" — segurança com target="_blank" -->
+                        <a href="formatacao.html" target="_blank" rel="noopener noreferrer">nova aba ↗</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td><code>_parent</code></td>
+                    <td>Abre no frame pai</td>
+                    <td><em>(usado dentro de iframes)</em></td>
+                </tr>
+                <tr>
+                    <td><code>_top</code></td>
+                    <td>Abre na janela completa (sai de frames)</td>
+                    <td><em>(usado dentro de iframes)</em></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <pre><code>&lt;!-- Nova aba — sempre usar rel="noopener noreferrer" por segurança --&gt;
+&lt;a href="pagina.html" target="_blank" rel="noopener noreferrer"&gt;
+    Abrir em nova aba ↗
+&lt;/a&gt;</code></pre>
+    </div>
+
+    <!-- Secção topo — alvo da âncora "Voltar ao Topo" -->
+    <div class="card" id="sec-topo">
+        <span class="demo-label">6. Voltar ao Topo</span>
+        <p>
+            O <code>id</code> num elemento permite criar ligações de âncora para qualquer
+            ponto da página — incluindo para <code>&lt;body id="topo"&gt;</code>.
+        </p>
+        <p>
+            <a href="#" class="btn btn-secundario btn-sm">↑ Voltar ao Topo desta página</a>
+            &nbsp;
+            <a href="formatacao.html" class="btn btn-escuro btn-sm">← Formatação</a>
+            &nbsp;
+            <a href="multimedia.html" class="btn btn-primario btn-sm">Multimédia →</a>
+        </p>
+    </div>
+
+</main>
+
+<footer role="contentinfo">
+    <p>
+        <strong>RVCC.LAB</strong> — UC21 · Ligações e Âncoras
+        &nbsp;|&nbsp;
+        <a href="formatacao.html">← Formatação</a>
+        &nbsp;|&nbsp;
+        <a href="multimedia.html">Multimédia →</a>
+    </p>
+</footer>
+</body>
+</html>

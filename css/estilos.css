@@ -1,0 +1,975 @@
+/* =============================================================================
+   estilos.css — Folha de Estilos Principal
+   =============================================================================
+   Projeto  : RVCC.LAB — Sistema de Gestão de Infraestrutura
+   UC       : UC22 — Operar com scripts CGI e folhas de estilo
+   Autor    : Amílcar
+   Data     : Abril 2026
+   Versão   : 1.0
+   -----------------------------------------------------------------------------
+   Organização:
+     1.  Variáveis CSS (Design Tokens)
+     2.  Reset & Base
+     3.  Tipografia
+     4.  Ligações (links)
+     5.  Navegação
+     6.  Layout Principal
+     7.  Cards / Dashboard
+     8.  Tabelas
+     9.  Badges / Etiquetas
+     10. Formulários
+     11. Botões
+     12. Alertas / Mensagens
+     13. Listas
+     14. Secções de Demonstração
+     15. Animações (@keyframes) — simulação de GIF
+     16. Image Map
+     17. iFrame
+     18. Rodapé
+     19. Responsivo (Media Queries)
+     20. Utilitários
+   ============================================================================= */
+
+
+/* =============================================================================
+   1. VARIÁVEIS CSS — Design Tokens
+   Centraliza todos os valores reutilizáveis do design system.
+   A cor de acento foi inspirada nas cores do cabeçalho do Excel do laboratório.
+   ============================================================================= */
+:root {
+    /* Paleta de cores */
+    --cor-primaria:      #1a1a2e;      /* Azul-marinho escuro — fundo nav */
+    --cor-secundaria:    #16213e;      /* Variante mais escura do primário */
+    --cor-acento:        #e91e8c;      /* Rosa-magenta — destaque principal */
+    --cor-acento-hover:  #c0006e;      /* Rosa mais escuro (estados hover) */
+    --cor-fundo:         #f4f6f9;      /* Fundo da página */
+    --cor-branco:        #ffffff;      /* Branco puro */
+    --cor-texto:         #2c3e50;      /* Texto principal */
+    --cor-texto-claro:   #6c757d;      /* Texto secundário / legendas */
+    --cor-borda:         #dee2e6;      /* Bordas suaves */
+
+    /* Cores semânticas */
+    --cor-sucesso:       #28a745;
+    --cor-aviso:         #ffc107;
+    --cor-perigo:        #dc3545;
+    --cor-info:          #17a2b8;
+
+    /* Efeitos */
+    --sombra:            0 2px 8px rgba(0, 0, 0, 0.12);
+    --sombra-hover:      0 6px 20px rgba(0, 0, 0, 0.18);
+    --raio-borda:        8px;
+    --transicao:         all 0.25s ease;
+
+    /* Tipografia */
+    --fonte-principal:   'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --fonte-codigo:      'Consolas', 'Courier New', monospace;
+}
+
+
+/* =============================================================================
+   2. RESET & BASE
+   Remove inconsistências entre navegadores e define box-sizing global.
+   ============================================================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;    /* Scroll suave para âncoras — UC21 */
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* =============================================================================
+   3. TIPOGRAFIA
+   ============================================================================= */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--cor-primaria);
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.1rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+p {
+    margin-bottom: 1rem;
+    color: var(--cor-texto);
+}
+
+/* Elementos de formatação de texto — UC21 */
+strong, b { font-weight: 700; }
+em, i     { font-style: italic; }
+u         { text-decoration: underline; text-underline-offset: 3px; }
+s         { text-decoration: line-through; color: var(--cor-texto-claro); }
+mark      { background: #fff3cd; padding: 0.1em 0.3em; border-radius: 3px; }
+small     { font-size: 0.8em; color: var(--cor-texto-claro); }
+sup       { font-size: 0.7em; vertical-align: super; }
+sub       { font-size: 0.7em; vertical-align: sub; }
+abbr      { text-decoration: dotted underline; cursor: help; }
+
+/* Código e pré-formatado */
+code {
+    font-family: var(--fonte-codigo);
+    background: #f1f1f1;
+    border: 1px solid var(--cor-borda);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.875em;
+    color: #c62828;
+}
+
+pre {
+    font-family: var(--fonte-codigo);
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 1.25rem;
+    border-radius: var(--raio-borda);
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    border-left: 4px solid var(--cor-acento);
+}
+pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--cor-acento);
+    padding: 0.75rem 1.25rem;
+    background: #fff8fc;
+    margin: 1rem 0;
+    font-style: italic;
+    color: var(--cor-texto-claro);
+    border-radius: 0 var(--raio-borda) var(--raio-borda) 0;
+}
+blockquote cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-style: normal;
+    color: var(--cor-acento);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--cor-borda);
+    margin: 1.5rem 0;
+}
+
+
+/* =============================================================================
+   4. LIGAÇÕES (LINKS) — UC21
+   ============================================================================= */
+a {
+    color: var(--cor-acento);
+    text-decoration: none;
+    transition: var(--transicao);
+}
+a:hover {
+    color: var(--cor-acento-hover);
+    text-decoration: underline;
+}
+a:focus-visible {
+    outline: 2px solid var(--cor-acento);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+
+/* =============================================================================
+   5. NAVEGAÇÃO
+   ============================================================================= */
+.navbar {
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--sombra);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.navbar-brand {
+    color: var(--cor-branco);
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+.navbar-brand:hover {
+    color: var(--cor-acento);
+    text-decoration: none;
+}
+.navbar-brand .badge-lab {
+    background: var(--cor-acento);
+    color: #fff;
+    font-size: 0.6rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    vertical-align: middle;
+}
+
+.navbar-nav {
+    display: flex;
+    list-style: none;
+    gap: 0.2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.navbar-nav a {
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0.4rem 0.85rem;
+    border-radius: 5px;
+    font-size: 0.875rem;
+    transition: var(--transicao);
+    text-decoration: none;
+    display: block;
+    white-space: nowrap;
+}
+.navbar-nav a:hover,
+.navbar-nav a.ativo {
+    background-color: var(--cor-acento);
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Dropdown */
+.dropdown { position: relative; }
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    background: var(--cor-branco);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-hover);
+    min-width: 210px;
+    padding: 0.5rem 0;
+    z-index: 1001;
+    border-top: 3px solid var(--cor-acento);
+    list-style: none;
+}
+.dropdown:hover .dropdown-menu { display: block; }
+.dropdown-menu li a {
+    color: var(--cor-texto) !important;
+    padding: 0.5rem 1rem;
+    display: block;
+    font-size: 0.85rem;
+    border-radius: 0;
+    white-space: nowrap;
+}
+.dropdown-menu li a:hover {
+    background: #f8f9fa;
+    color: var(--cor-acento) !important;
+    text-decoration: none;
+}
+.dropdown-menu li a::before {
+    content: '› ';
+    color: var(--cor-acento);
+    font-weight: bold;
+}
+
+
+/* =============================================================================
+   6. LAYOUT PRINCIPAL
+   ============================================================================= */
+main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Cabeçalho de página individual */
+.page-header {
+    background: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--cor-acento);
+}
+.page-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.breadcrumb {
+    font-size: 0.8rem;
+    color: var(--cor-texto-claro);
+    margin-top: 0.3rem;
+}
+.breadcrumb a { color: var(--cor-acento); }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* Secções de conteúdo */
+.card {
+    background: var(--cor-branco);
+    border-radius: var(--raio-borda);
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+    border-top: 4px solid var(--cor-acento);
+    margin-bottom: 1.5rem;
+}
+.card:hover {
+    box-shadow: var(--sombra-hover);
+}
+
+
+/* =============================================================================
+   7. CARDS DO DASHBOARD
+   ============================================================================= */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.card-stat .stat-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+.icon-azul    { background: #e3f2fd; }
+.icon-verde   { background: #e8f5e9; }
+.icon-laranja { background: #fff3e0; }
+.icon-vermelho{ background: #fce4ec; }
+
+.card-stat .stat-info .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    line-height: 1;
+}
+.card-stat .stat-info .stat-label {
+    font-size: 0.82rem;
+    color: var(--cor-texto-claro);
+    margin-top: 0.2rem;
+}
+
+/* Bordas coloridas nos cards */
+.card.azul     { border-top-color: #1565c0; }
+.card.verde    { border-top-color: #2e7d32; }
+.card.laranja  { border-top-color: #e65100; }
+.card.vermelho { border-top-color: #c62828; }
+
+
+/* =============================================================================
+   8. TABELAS — UC21
+   ============================================================================= */
+.table-wrapper {
+    background: var(--cor-branco);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra);
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+.table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--cor-borda);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.table-header h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+/* Cabeçalho da tabela */
+thead th {
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Linhas do corpo */
+tbody tr {
+    border-bottom: 1px solid var(--cor-borda);
+    transition: background 0.15s ease;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover      { background: #fff0f8; }
+tbody tr:nth-child(even) { background: #fafafa; }
+tbody tr:nth-child(even):hover { background: #fff0f8; }
+
+td {
+    padding: 0.65rem 1rem;
+    color: var(--cor-texto);
+    vertical-align: middle;
+}
+
+/* Rodapé da tabela */
+tfoot td {
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+    background: #f8f9fa;
+    border-top: 2px solid var(--cor-borda);
+    font-size: 0.8rem;
+    color: var(--cor-texto-claro);
+    font-style: italic;
+}
+
+
+/* =============================================================================
+   9. BADGES / ETIQUETAS
+   ============================================================================= */
+.badge {
+    display: inline-block;
+    padding: 0.22rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+.badge-sucesso  { background: #d4edda; color: #155724; }
+.badge-perigo   { background: #f8d7da; color: #721c24; }
+.badge-info     { background: #d1ecf1; color: #0c5460; }
+.badge-aviso    { background: #fff3cd; color: #856404; }
+.badge-primario { background: #cce5ff; color: #004085; }
+.badge-escuro   { background: #d6d8d9; color: #1b1e21; }
+.badge-rosa     { background: #fce4ec; color: #c62828; }
+.badge-sucesso-escuro { background: #155724; color: #fff; }
+
+
+/* =============================================================================
+   10. FORMULÁRIOS — UC22
+   ============================================================================= */
+.form-section {
+    background: var(--cor-branco);
+    border-radius: var(--raio-borda);
+    padding: 1.75rem;
+    box-shadow: var(--sombra);
+    margin-bottom: 1.5rem;
+}
+.form-section > h2 {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--cor-acento);
+    font-size: 1.1rem;
+}
+
+fieldset {
+    border: 1.5px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+legend {
+    font-weight: 700;
+    color: var(--cor-acento);
+    font-size: 0.9rem;
+    padding: 0 0.6rem;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+}
+.form-group label .obrigatorio {
+    color: var(--cor-acento);
+    margin-left: 0.2rem;
+    font-weight: 700;
+}
+.form-group .help-text {
+    font-size: 0.78rem;
+    color: var(--cor-texto-claro);
+    margin-top: 0.25rem;
+}
+
+/* Campos de input */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.55rem 0.9rem;
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 6px;
+    font-family: var(--fonte-principal);
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--cor-acento);
+    box-shadow: 0 0 0 3px rgba(233, 30, 140, 0.12);
+}
+input:invalid:not(:placeholder-shown) {
+    border-color: var(--cor-perigo);
+}
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Layout em linha para formulários de pesquisa */
+.form-inline {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+.form-inline .form-group {
+    flex: 1;
+    min-width: 150px;
+    margin-bottom: 0;
+}
+
+/* Radio buttons e checkboxes */
+.radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.4rem;
+}
+.radio-group label, .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    font-weight: normal;
+    margin-bottom: 0;
+}
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--cor-acento);
+    cursor: pointer;
+}
+
+/* Range slider */
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--cor-acento);
+    cursor: pointer;
+}
+
+
+/* =============================================================================
+   11. BOTÕES
+   ============================================================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    font-family: var(--fonte-principal);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicao);
+    text-decoration: none;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primario   { background: var(--cor-acento);   color: #fff; border-color: var(--cor-acento); }
+.btn-primario:hover { background: var(--cor-acento-hover); border-color: var(--cor-acento-hover); color: #fff; }
+
+.btn-secundario { background: transparent; color: var(--cor-acento); border-color: var(--cor-acento); }
+.btn-secundario:hover { background: var(--cor-acento); color: #fff; }
+
+.btn-escuro     { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+.btn-escuro:hover { background: var(--cor-secundaria); color: #fff; }
+
+.btn-sucesso    { background: var(--cor-sucesso); color: #fff; border-color: var(--cor-sucesso); }
+.btn-sucesso:hover { background: #1e7e34; color: #fff; }
+
+.btn-perigo     { background: var(--cor-perigo); color: #fff; border-color: var(--cor-perigo); }
+.btn-perigo:hover { background: #a71d2a; color: #fff; }
+
+.btn-info       { background: var(--cor-info); color: #fff; border-color: var(--cor-info); }
+
+.btn-sm { padding: 0.3rem 0.75rem; font-size: 0.78rem; }
+.btn-lg { padding: 0.7rem 1.8rem; font-size: 1rem; }
+
+
+/* =============================================================================
+   12. ALERTAS / MENSAGENS
+   ============================================================================= */
+.alert {
+    padding: 0.9rem 1.25rem;
+    border-radius: var(--raio-borda);
+    margin-bottom: 1rem;
+    border-left: 4px solid transparent;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.alert-sucesso { background: #d4edda; color: #155724; border-left-color: var(--cor-sucesso); }
+.alert-perigo  { background: #f8d7da; color: #721c24; border-left-color: var(--cor-perigo); }
+.alert-aviso   { background: #fff3cd; color: #856404; border-left-color: var(--cor-aviso); }
+.alert-info    { background: #d1ecf1; color: #0c5460; border-left-color: var(--cor-info); }
+
+
+/* =============================================================================
+   13. LISTAS — UC21
+   ============================================================================= */
+ul.lista-std, ol.lista-std {
+    padding-left: 1.6rem;
+    margin-bottom: 1rem;
+}
+ul.lista-std li, ol.lista-std li {
+    margin-bottom: 0.4rem;
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* Lista de definições */
+.lista-dl dt {
+    font-weight: 700;
+    color: var(--cor-acento);
+    margin-top: 0.75rem;
+}
+.lista-dl dd {
+    margin-left: 1.5rem;
+    color: var(--cor-texto-claro);
+    margin-bottom: 0.3rem;
+}
+
+/* Lista sem pontos */
+ul.lista-clean { list-style: none; padding-left: 0; }
+ul.lista-clean li { padding: 0.3rem 0; border-bottom: 1px solid var(--cor-borda); }
+ul.lista-clean li:last-child { border-bottom: none; }
+
+
+/* =============================================================================
+   14. SECÇÕES DE DEMONSTRAÇÃO (usadas em UC21 e UC22)
+   ============================================================================= */
+.demo-box {
+    background: #fff8fc;
+    border: 2px dashed var(--cor-acento);
+    border-radius: var(--raio-borda);
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+.demo-box h4 {
+    color: var(--cor-acento);
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+}
+.demo-label {
+    display: inline-block;
+    background: var(--cor-primaria);
+    color: #fff;
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Painel de código exibido lado a lado com o resultado */
+.demo-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+.demo-split .demo-code { font-size: 0.8rem; }
+.demo-split .demo-output {
+    background: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    padding: 1rem;
+}
+
+
+/* =============================================================================
+   15. ANIMAÇÕES (@keyframes) — Simulação de GIF — UC21
+   ============================================================================= */
+@keyframes ani-girar {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes ani-pulsar {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%       { transform: scale(1.3); opacity: 0.6; }
+}
+
+@keyframes ani-entrar {
+    0%   { transform: translateX(-60px); opacity: 0; }
+    100% { transform: translateX(0);     opacity: 1; }
+}
+
+@keyframes ani-piscar {
+    0%, 49% { opacity: 1; }
+    50%, 100%{ opacity: 0; }
+}
+
+@keyframes ani-arco-iris {
+    0%   { color: #e91e8c; }
+    25%  { color: #1565c0; }
+    50%  { color: #2e7d32; }
+    75%  { color: #e65100; }
+    100% { color: #e91e8c; }
+}
+
+@keyframes ani-barra {
+    0%   { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* Classes de animação aplicáveis inline */
+.ani-girar   { animation: ani-girar   1.5s linear infinite; display: inline-block; }
+.ani-pulsar  { animation: ani-pulsar  1.5s ease-in-out infinite; display: inline-block; }
+.ani-entrar  { animation: ani-entrar  0.8s ease-out both; }
+.ani-piscar  { animation: ani-piscar  1s step-end infinite; display: inline-block; }
+.ani-cores   { animation: ani-arco-iris 3s linear infinite; }
+
+
+/* =============================================================================
+   16. IMAGE MAP — UC21
+   ============================================================================= */
+.mapa-container {
+    display: inline-block;
+    position: relative;
+    border: 2px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    max-width: 100%;
+}
+.mapa-container img {
+    display: block;
+    max-width: 100%;
+}
+.mapa-info {
+    background: var(--cor-primaria);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    font-size: 0.82rem;
+    text-align: center;
+    border-top: 2px solid var(--cor-acento);
+}
+
+/* Tooltip para mapas */
+#mapa-tooltip {
+    display: none;
+    position: fixed;
+    background: var(--cor-primaria);
+    color: #fff;
+    border: 1px solid var(--cor-acento);
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    pointer-events: none;
+    z-index: 9999;
+    max-width: 220px;
+    line-height: 1.5;
+    box-shadow: var(--sombra-hover);
+}
+
+
+/* =============================================================================
+   17. IFRAME — UC21
+   ============================================================================= */
+.iframe-wrapper {
+    border: 2px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    margin-bottom: 1rem;
+    background: var(--cor-branco);
+}
+.iframe-wrapper .iframe-titulo {
+    background: var(--cor-primaria);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+iframe {
+    border: none;
+    display: block;
+    width: 100%;
+}
+
+
+/* =============================================================================
+   18. RODAPÉ
+   ============================================================================= */
+footer {
+    background: var(--cor-primaria);
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 1.25rem 2rem;
+    font-size: 0.82rem;
+    margin-top: auto;
+    line-height: 1.8;
+}
+footer a { color: var(--cor-acento); }
+footer a:hover { color: #fff; }
+footer strong { color: #fff; }
+
+
+/* =============================================================================
+   19. RESPONSIVO — Media Queries
+   ============================================================================= */
+@media (max-width: 900px) {
+    main  { padding: 1.25rem; }
+    .demo-split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.75rem;
+    }
+    .navbar-nav {
+        justify-content: center;
+        gap: 0.15rem;
+    }
+    main { padding: 1rem; }
+    h1   { font-size: 1.5rem; }
+    h2   { font-size: 1.25rem; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    table { font-size: 0.78rem; }
+    td, th { padding: 0.5rem 0.6rem; }
+    .page-header { padding: 1rem; }
+}
+
+@media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .form-inline { flex-direction: column; }
+    .table-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media print {
+    .navbar, footer, .btn, form { display: none !important; }
+    main { padding: 0; max-width: 100%; }
+    table { font-size: 0.75rem; }
+    .card { box-shadow: none; border: 1px solid #000; }
+}
+
+
+/* =============================================================================
+   20. UTILITÁRIOS
+   ============================================================================= */
+.text-center   { text-align: center; }
+.text-right    { text-align: right; }
+.text-acento   { color: var(--cor-acento); }
+.text-muted    { color: var(--cor-texto-claro); font-size: 0.85rem; }
+
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+
+.d-flex        { display: flex; }
+.align-center  { align-items: center; }
+.justify-between { justify-content: space-between; }
+.flex-wrap     { flex-wrap: wrap; }
+.gap-1         { gap: 0.5rem; }
+.gap-2         { gap: 1rem; }
+.w-100         { width: 100%; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

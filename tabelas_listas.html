@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<!--
+    uc21/tabelas_listas.html — Tabelas e Listas HTML
+    =========================================================
+    UC 21 — Tarefa: Cria tabelas com e sem formatação,
+                    col/rowspan; cria listas simples e complexas
+    Demonstra: <table>, <thead>, <tbody>, <tfoot>, <caption>,
+               colspan, rowspan, <ol>, <ul>, <dl>, listas aninhadas
+    Projeto: RVCC.LAB | Autor: Amílcar | Abril 2026
+-->
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabelas e Listas — UC21 | RVCC.LAB</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">🖥️ RVCC<span class="badge-lab">UC21</span></a>
+    <ul class="navbar-nav">
+        <li><a href="index.html">🏠 Início</a></li>
+        <li><a href="formatacao.html">Formatação</a></li>
+        <li><a href="ligacoes.html">Ligações</a></li>
+        <li><a href="multimedia.html">Multimédia</a></li>
+        <li><a href="tabelas_listas.html" class="ativo">Tabelas/Listas</a></li>
+        <li><a href="iframe.html">iFrames</a></li>
+        <li><a href="mapa.html">Mapa</a></li>
+    </ul>
+</nav>
+
+<main>
+    <div class="page-header">
+        <h1>Tabelas e Listas em HTML</h1>
+        <div class="breadcrumb">
+            <a href="index.html">Início</a> ›
+            <a href="index.html">UC21</a> › Tabelas e Listas
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 1 — TABELA BÁSICA
+    =================================================================== -->
+    <div class="card" id="sec-tabela">
+        <span class="demo-label">1. Tabela Básica com thead / tbody / tfoot</span>
+        <p>
+            Uma tabela HTML bem estruturada usa <code>&lt;thead&gt;</code> para cabeçalhos,
+            <code>&lt;tbody&gt;</code> para o corpo e <code>&lt;tfoot&gt;</code> para o rodapé.
+            O <code>&lt;caption&gt;</code> fornece um título acessível.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <!-- Legenda/título da tabela -->
+                <caption>Inventário de Servidores — Laboratório RVCC.LAB</caption>
+
+                <!-- Cabeçalho -->
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Sistema Operativo</th>
+                        <th>RAM (GB)</th>
+                        <th>CPU (cores)</th>
+                        <th>IP</th>
+                        <th>Função Principal</th>
+                    </tr>
+                </thead>
+
+                <!-- Corpo da tabela -->
+                <tbody>
+                    <tr>
+                        <td><strong>RVCC-DC1</strong></td>
+                        <td>Windows Server 2025 DataCenter</td>
+                        <td>4</td>
+                        <td>4</td>
+                        <td><code>10.0.0.5</code></td>
+                        <td>AD DS, DNS, DHCP</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RVCC-FS1</strong></td>
+                        <td>Windows Server 2025 DataCenter</td>
+                        <td>4</td>
+                        <td>4</td>
+                        <td><code>10.0.0.6</code></td>
+                        <td>Servidor de Ficheiros</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RVCC-WEB1</strong></td>
+                        <td>Windows Server 2025 DataCenter</td>
+                        <td>8</td>
+                        <td>4</td>
+                        <td><code>10.0.0.7</code></td>
+                        <td>IIS + SQL Server 2022</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RVCC-WS1</strong></td>
+                        <td>Windows Workstation 11</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>DHCP</td>
+                        <td>Posto de Trabalho</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RVCC-WS2</strong></td>
+                        <td>Windows Workstation 11</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>DHCP</td>
+                        <td>Posto de Trabalho</td>
+                    </tr>
+                </tbody>
+
+                <!-- Rodapé da tabela -->
+                <tfoot>
+                    <tr>
+                        <td colspan="2"><em>Total de máquinas:</em></td>
+                        <td><strong>24 GB</strong></td>
+                        <td><strong>16 cores</strong></td>
+                        <td colspan="2">Laboratório RVCC.LAB | UC15 — Virtualização</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <pre><code>&lt;table&gt;
+    &lt;caption&gt;Título da Tabela&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;Coluna A&lt;/th&gt;&lt;th&gt;Coluna B&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Dado 1&lt;/td&gt;&lt;td&gt;Dado 2&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;&lt;td colspan="2"&gt;Totais&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 2 — COLSPAN E ROWSPAN
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">2. colspan e rowspan — Mesclar Células</span>
+        <p>
+            <code>colspan</code> faz uma célula ocupar <em>N</em> colunas.
+            <code>rowspan</code> faz uma célula ocupar <em>N</em> linhas.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <caption>Grupos de Segurança — RVCC.LAB</caption>
+                <thead>
+                    <tr>
+                        <!-- colspan="2" → esta célula ocupa 2 colunas -->
+                        <th colspan="2">Identificação</th>
+                        <!-- colspan="3" → esta célula ocupa 3 colunas -->
+                        <th colspan="3">Definições de Acesso</th>
+                    </tr>
+                    <tr>
+                        <th>Grupo</th>
+                        <th>Tipo</th>
+                        <th>Âmbito</th>
+                        <th>Descrição</th>
+                        <th>Membros Típicos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- rowspan="2" → esta célula ocupa 2 linhas -->
+                    <tr>
+                        <td rowspan="2"><strong>G_VM_Admins</strong></td>
+                        <td rowspan="2">Segurança</td>
+                        <td>Global</td>
+                        <td>Administradores de Virtualização</td>
+                        <td>adm.rvcc</td>
+                    </tr>
+                    <tr>
+                        <!-- As primeiras 2 células desta linha foram "absorvidas" pelos rowspan acima -->
+                        <td>Global</td>
+                        <td>Controlo total das VMs</td>
+                        <td>Admins de domínio</td>
+                    </tr>
+                    <tr>
+                        <td><strong>G_SQL_Operators</strong></td>
+                        <td>Segurança</td>
+                        <td>Global</td>
+                        <td>Operadores de Base de Dados SQL</td>
+                        <td>op.sql</td>
+                    </tr>
+                    <tr>
+                        <td><strong>G_Web_Editors</strong></td>
+                        <td>Segurança</td>
+                        <td>Global</td>
+                        <td>Editores do Portal Web</td>
+                        <td>ed.web</td>
+                    </tr>
+                    <tr>
+                        <!-- rowspan="3" → ocupa 3 linhas na coluna "Tipo" -->
+                        <td><strong>G_File_CD</strong></td>
+                        <td rowspan="3">Segurança</td>
+                        <td>DomainLocal</td>
+                        <td>Acesso à partilha Contabilidade</td>
+                        <td>u.cd</td>
+                    </tr>
+                    <tr>
+                        <td><strong>G_File_RH</strong></td>
+                        <td>DomainLocal</td>
+                        <td>Acesso à partilha Recursos Humanos</td>
+                        <td>u.rh</td>
+                    </tr>
+                    <tr>
+                        <td><strong>G_File_CC</strong></td>
+                        <td>DomainLocal</td>
+                        <td>Acesso à partilha Conselho de Curso</td>
+                        <td>u.cc</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <pre><code>&lt;!-- colspan: a célula ocupa N colunas --&gt;
+&lt;th colspan="2"&gt;Identificação&lt;/th&gt;
+
+&lt;!-- rowspan: a célula ocupa N linhas --&gt;
+&lt;td rowspan="3"&gt;Segurança&lt;/td&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 3 — LISTAS ORDENADAS E NÃO ORDENADAS
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">3. Listas Ordenadas &lt;ol&gt; e Não Ordenadas &lt;ul&gt;</span>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem; flex-wrap:wrap;">
+
+            <div>
+                <h4>Lista Ordenada &lt;ol&gt;</h4>
+                <p>Usada quando a ordem é relevante (passos, ranking).</p>
+
+                <!-- Passos de instalação do SQL Server -->
+                <ol class="lista-std">
+                    <li>Instalar SQL Server 2022 (Evaluation)</li>
+                    <li>Configurar a instância <em>MSSQLSERVER</em></li>
+                    <li>Activar autenticação mista (SA + Windows)</li>
+                    <li>Correr <code>01_create_database.sql</code></li>
+                    <li>Correr <code>02_create_tables.sql</code></li>
+                    <li>Correr <code>03_insert_data.sql</code></li>
+                    <li>Correr <code>04_create_logins.sql</code></li>
+                    <li>Testar a ligação do PHP ao SQL Server</li>
+                </ol>
+
+                <h4 class="mt-2">Lista Ordenada com tipo personalizado</h4>
+                <ol class="lista-std" type="A">
+                    <li>Planear a infraestrutura</li>
+                    <li>Instalar o Hyper-V</li>
+                    <li>Criar as VMs</li>
+                </ol>
+            </div>
+
+            <div>
+                <h4>Lista Não Ordenada &lt;ul&gt;</h4>
+                <p>Usada quando a ordem não é relevante (características, opções).</p>
+
+                <!-- Máquinas do laboratório -->
+                <ul class="lista-std">
+                    <li>RVCC-DC1 — Controlador de Domínio</li>
+                    <li>RVCC-FS1 — Servidor de Ficheiros</li>
+                    <li>RVCC-WEB1 — Servidor Web e SQL</li>
+                    <li>RVCC-WS1 — Posto de Trabalho</li>
+                    <li>RVCC-WS2 — Posto de Trabalho</li>
+                </ul>
+
+                <h4 class="mt-2">Características do servidor RVCC-WEB1</h4>
+                <ul class="lista-std">
+                    <li>Sistema: Windows Server 2025 DataCenter</li>
+                    <li>RAM: 8 GB</li>
+                    <li>CPU: 4 cores</li>
+                    <li>IP Fixo: 10.0.0.7</li>
+                    <li>Serviços: IIS 10, PHP 8.x, SQL Server 2022</li>
+                </ul>
+            </div>
+        </div>
+
+        <pre><code>&lt;!-- Lista ordenada --&gt;
+&lt;ol type="1"&gt;          &lt;!-- type: 1, A, a, I, i --&gt;
+    &lt;li&gt;Primeiro passo&lt;/li&gt;
+    &lt;li&gt;Segundo passo&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Lista não ordenada --&gt;
+&lt;ul&gt;
+    &lt;li&gt;Item alfa&lt;/li&gt;
+    &lt;li&gt;Item beta&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 4 — LISTA DE DEFINIÇÃO
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">4. Lista de Definição &lt;dl&gt;</span>
+        <p>
+            A lista de definição (<code>&lt;dl&gt;</code>) associa termos (<code>&lt;dt&gt;</code>)
+            com as suas definições (<code>&lt;dd&gt;</code>).
+            É ideal para glossários, descrições de propriedades e metadados.
+        </p>
+
+        <div class="demo-box">
+            <dl class="lista-dl">
+                <dt>AD DS — Active Directory Domain Services</dt>
+                <dd>Serviço de directório da Microsoft que autentica e autoriza utilizadores e computadores numa rede Windows.</dd>
+
+                <dt>DNS — Domain Name System</dt>
+                <dd>Sistema de resolução de nomes que converte nomes de domínio (ex: <code>rvcc.lab</code>) em endereços IP.</dd>
+
+                <dt>DHCP — Dynamic Host Configuration Protocol</dt>
+                <dd>Protocolo que atribui automaticamente configurações de rede (IP, máscara, gateway) aos clientes.</dd>
+
+                <dt>IIS — Internet Information Services</dt>
+                <dd>Servidor web da Microsoft integrado no Windows Server, utilizado para servir aplicações PHP, ASP.NET e conteúdo estático.</dd>
+
+                <dt>PDO — PHP Data Objects</dt>
+                <dd>Interface de acesso a bases de dados do PHP que suporta múltiplos drivers (sqlsrv, mysql, pgsql…) com prepared statements seguros.</dd>
+            </dl>
+        </div>
+
+        <pre><code>&lt;dl&gt;
+    &lt;dt&gt;AD DS&lt;/dt&gt;
+    &lt;dd&gt;Active Directory Domain Services — serviço de directório.&lt;/dd&gt;
+
+    &lt;dt&gt;DNS&lt;/dt&gt;
+    &lt;dd&gt;Domain Name System — converte nomes em endereços IP.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 5 — LISTAS ANINHADAS
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">5. Listas Aninhadas (Nested lists)</span>
+        <p>
+            É possível colocar uma lista dentro de um <code>&lt;li&gt;</code>
+            para criar hierarquias de vários níveis.
+        </p>
+
+        <div class="demo-box">
+            <ul class="lista-std">
+                <li>
+                    <strong>Servidores</strong>
+                    <ul class="lista-std" style="margin-top:.4rem;">
+                        <li>
+                            RVCC-DC1 (10.0.0.5) — Controlador de Domínio
+                            <ul class="lista-std">
+                                <li>AD DS</li>
+                                <li>DNS</li>
+                                <li>DHCP</li>
+                            </ul>
+                        </li>
+                        <li>
+                            RVCC-FS1 (10.0.0.6) — Servidor de Ficheiros
+                            <ul class="lista-std">
+                                <li>Partilha <code>CD$</code> — Contabilidade</li>
+                                <li>Partilha <code>RH$</code> — Recursos Humanos</li>
+                                <li>Partilha <code>CC$</code> — Conselho de Curso</li>
+                            </ul>
+                        </li>
+                        <li>
+                            RVCC-WEB1 (10.0.0.7) — Servidor Web
+                            <ul class="lista-std">
+                                <li>IIS 10 (porta 80/443)</li>
+                                <li>PHP 8.x (FastCGI)</li>
+                                <li>SQL Server 2022 (porta 1433)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Postos de Trabalho</strong>
+                    <ul class="lista-std" style="margin-top:.4rem;">
+                        <li>RVCC-WS1 — Windows 11 (DHCP)</li>
+                        <li>RVCC-WS2 — Windows 11 (DHCP)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <pre><code>&lt;ul&gt;
+    &lt;li&gt;
+        Servidores
+        &lt;ul&gt;                         &lt;!-- lista aninhada nível 2 --&gt;
+            &lt;li&gt;
+                RVCC-DC1
+                &lt;ul&gt;               &lt;!-- lista aninhada nível 3 --&gt;
+                    &lt;li&gt;AD DS&lt;/li&gt;
+                    &lt;li&gt;DNS&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </div>
+
+    <!-- Navegação entre páginas -->
+    <div class="card" style="text-align:center;">
+        <a href="multimedia.html" class="btn btn-escuro btn-sm">← Multimédia</a>
+        &nbsp;
+        <a href="iframe.html" class="btn btn-primario btn-sm">iFrames →</a>
+    </div>
+
+</main>
+
+<footer role="contentinfo">
+    <p>
+        <strong>RVCC.LAB</strong> — UC21 · Tabelas e Listas
+        &nbsp;|&nbsp;
+        <a href="multimedia.html">← Multimédia</a>
+        &nbsp;|&nbsp;
+        <a href="iframe.html">iFrames →</a>
+    </p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+    uc21/index.html — Visão Geral UC21
+    =========================================================
+    UC 21 — Criar páginas para a WEB em Hipertexto
+    Projeto: RVCC.LAB | Autor: Amílcar | Abril 2026
+-->
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UC21 — Visão Geral | RVCC.LAB</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">🖥️ RVCC<span class="badge-lab">UC21</span></a>
+    <ul class="navbar-nav">
+        <li><a href="index.html" class="ativo">🏠 Início</a></li>
+        <li><a href="formatacao.html">Formatação</a></li>
+        <li><a href="ligacoes.html">Ligações</a></li>
+        <li><a href="multimedia.html">Multimédia</a></li>
+        <li><a href="tabelas_listas.html">Tabelas</a></li>
+        <li><a href="iframe.html">iFrames</a></li>
+        <li><a href="mapa.html">Mapa</a></li>
+    </ul>
+</nav>
+
+<main>
+    <div class="page-header">
+        <h1>📄 UC 21 — Criar páginas para a WEB em Hipertexto</h1>
+        <div class="breadcrumb">
+            <a href="index.html">Início</a> ›
+            <a href="index.html">UC21</a> › Visão Geral
+        </div>
+    </div>
+
+    <!-- Introdução -->
+    <div class="card">
+        <h2>O que é HTML?</h2>
+        <p>
+            <strong>HTML</strong> (<em>HyperText Markup Language</em>) é a linguagem de marcação padrão
+            para criar páginas web. Define a <strong>estrutura</strong> e o <strong>conteúdo</strong>
+            de uma página através de <em>elementos</em> delimitados por <em>etiquetas</em> (tags).
+        </p>
+        <blockquote>
+            O HTML descreve o <strong>quê</strong> existe numa página.
+            O CSS define o <strong>como</strong> aparece.
+            O JavaScript controla o <strong>comportamento</strong>.
+            <cite>— Separação de responsabilidades na Web</cite>
+        </blockquote>
+
+        <!-- Tabela comparativa lado servidor vs lado cliente -->
+        <h3 class="mt-2">Diferenças: Cliente vs. Servidor</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspecto</th>
+                    <th>Lado do Cliente (HTML/CSS/JS)</th>
+                    <th>Lado do Servidor (PHP)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Onde executa</strong></td>
+                    <td>No browser do utilizador</td>
+                    <td>No servidor (RVCC-WEB1)</td>
+                </tr>
+                <tr>
+                    <td><strong>Código visível</strong></td>
+                    <td>Sim — "Ver código fonte"</td>
+                    <td>Não — gerado antes de enviar</td>
+                </tr>
+                <tr>
+                    <td><strong>Acesso à BD</strong></td>
+                    <td>Não (directamente)</td>
+                    <td>Sim — PDO + SQL Server</td>
+                </tr>
+                <tr>
+                    <td><strong>Exemplo</strong></td>
+                    <td><code>formatacao.html</code></td>
+                    <td><code>maquinas.php</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Extensão</strong></td>
+                    <td><code>.html</code></td>
+                    <td><code>.php</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Demonstrações disponíveis -->
+    <div class="card">
+        <h2>🗂️ Demonstrações desta UC</h2>
+        <table>
+            <thead>
+                <tr><th>Página</th><th>Conteúdo</th><th>Ação</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Formatação de Texto</strong></td>
+                    <td>h1–h6, negrito, itálico, sublinhado, código, blockquote, sup/sub</td>
+                    <td><a href="formatacao.html" class="btn btn-sm btn-primario">Abrir</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Ligações e Âncoras</strong></td>
+                    <td>Links entre ficheiros, âncoras na mesma página, mailto, target</td>
+                    <td><a href="ligacoes.html" class="btn btn-sm btn-primario">Abrir</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Imagens e Multimédia</strong></td>
+                    <td>img, cor de fundo, vídeo, áudio, GIF animado / CSS animation</td>
+                    <td><a href="multimedia.html" class="btn btn-sm btn-primario">Abrir</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Tabelas e Listas</strong></td>
+                    <td>table completa, colspan/rowspan, ul, ol, dl, listas aninhadas</td>
+                    <td><a href="tabelas_listas.html" class="btn btn-sm btn-primario">Abrir</a></td>
+                </tr>
+                <tr>
+                    <td><strong>iFrames</strong></td>
+                    <td>Incorporação de páginas, atributos src/height/sandbox</td>
+                    <td><a href="iframe.html" class="btn btn-sm btn-primario">Abrir</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Mapas de Imagem</strong></td>
+                    <td>usemap, &lt;map&gt;, &lt;area&gt; — topologia de rede clicável</td>
+                    <td><a href="mapa.html" class="btn btn-sm btn-primario">Abrir</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Estrutura básica de uma página HTML -->
+    <div class="card">
+        <h2>🧱 Estrutura de uma Página HTML</h2>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-PT"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Título da Página&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;Olá, RVCC.LAB!&lt;/h1&gt;
+    &lt;p&gt;Conteúdo da página...&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <p>
+            <strong>DOCTYPE</strong> — declara o tipo de documento (HTML5).<br>
+            <strong>&lt;html lang&gt;</strong> — elemento raiz; <code>lang</code> declara o idioma.<br>
+            <strong>&lt;head&gt;</strong> — metadados (título, charset, CSS) — não visíveis na página.<br>
+            <strong>&lt;body&gt;</strong> — conteúdo visível da página.
+        </p>
+    </div>
+</main>
+
+<footer role="contentinfo">
+    <p><strong>RVCC.LAB</strong> — UC21 | Amílcar &copy; 2026</p>
+</footer>
+</body>
+</html>

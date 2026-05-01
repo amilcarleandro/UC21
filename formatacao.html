@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!--
+    uc21/formatacao.html — Formatação de Texto em HTML
+    =========================================================
+    UC 21 — Tarefa: Formata textos em HTML
+    Demonstra: h1-h6, negrito, itálico, sublinhado, sup, sub,
+               mark, code, pre, blockquote, hr, abbr
+    Projeto: RVCC.LAB | Autor: Amílcar | Abril 2026
+-->
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Demonstração de formatação de texto em HTML — UC21 RVCC.LAB">
+    <title>Formatação de Texto — UC21 | RVCC.LAB</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">🖥️ RVCC<span class="badge-lab">UC21</span></a>
+    <ul class="navbar-nav">
+        <li><a href="index.html">🏠 Início</a></li>
+        <li><a href="formatacao.html" class="ativo">Formatação</a></li>
+        <li><a href="ligacoes.html">Ligações</a></li>
+        <li><a href="multimedia.html">Multimédia</a></li>
+        <li><a href="tabelas_listas.html">Tabelas</a></li>
+        <li><a href="iframe.html">iFrames</a></li>
+        <li><a href="mapa.html">Mapa</a></li>
+    </ul>
+</nav>
+
+<main>
+    <div class="page-header">
+        <h1>Formatação de Texto em HTML</h1>
+        <div class="breadcrumb">
+            <a href="index.html">Início</a> ›
+            <a href="index.html">UC21</a> › Formatação de Texto
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         TÍTULOS H1 a H6
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">Elementos de Título</span>
+        <h1>Título H1 — Principal (único por página)</h1>
+        <h2>Título H2 — Secção principal</h2>
+        <h3>Título H3 — Sub-secção</h3>
+        <h4>Título H4 — Sub-sub-secção</h4>
+        <h5>Título H5 — Quinto nível</h5>
+        <h6>Título H6 — Nível mais baixo</h6>
+
+        <pre><code>&lt;h1&gt;Título H1&lt;/h1&gt;
+&lt;h2&gt;Título H2&lt;/h2&gt;
+&lt;h3&gt;Título H3&lt;/h3&gt;
+&lt;!-- ... até h6 --&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         ÊNFASE E FORMATAÇÃO INLINE
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">Formatação Inline</span>
+
+        <p><strong>&lt;strong&gt;</strong>: <strong>Texto em negrito — importância semântica forte</strong></p>
+        <p><strong>&lt;b&gt;</strong>: <b>Texto em negrito — apenas visual, sem ênfase</b></p>
+        <p><strong>&lt;em&gt;</strong>: <em>Texto em itálico com ênfase semântica</em></p>
+        <p><strong>&lt;i&gt;</strong>: <i>Texto em itálico — termos técnicos, estrangeiros</i></p>
+        <p><strong>&lt;u&gt;</strong>: <u>Texto sublinhado</u></p>
+        <p><strong>&lt;s&gt;</strong>: <s>Texto riscado — informação desactualizada</s></p>
+        <p><strong>&lt;mark&gt;</strong>: Texto com <mark>destaque a amarelo</mark> como marcador</p>
+        <p><strong>&lt;small&gt;</strong>: Texto normal e <small>texto mais pequeno (notas)</small></p>
+        <p>
+            <strong>&lt;sup&gt; e &lt;sub&gt;</strong>:
+            H<sub>2</sub>O &nbsp;|&nbsp; E = mc<sup>2</sup> &nbsp;|&nbsp;
+            Nota<sup>[1]</sup>
+        </p>
+        <p><strong>&lt;abbr&gt;</strong>: <abbr title="HyperText Markup Language">HTML</abbr> é a linguagem de marcação da Web.</p>
+
+        <pre><code>&lt;strong&gt;Negrito semântico&lt;/strong&gt;
+&lt;em&gt;Itálico semântico&lt;/em&gt;
+&lt;mark&gt;Destacado&lt;/mark&gt;
+H&lt;sub&gt;2&lt;/sub&gt;O
+E=mc&lt;sup&gt;2&lt;/sup&gt;
+&lt;abbr title="explicação"&gt;abreviatura&lt;/abbr&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         CÓDIGO E PRÉ-FORMATADO
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">Código e Pré-formatado</span>
+
+        <p>
+            O elemento <code>&lt;code&gt;</code> é usado para exibir
+            <code>código inline</code> como <code>SELECT * FROM Maquinas</code>.
+        </p>
+
+        <p>O elemento <code>&lt;pre&gt;</code> preserva espaços e quebras de linha:</p>
+        <pre>RVCC-DC1   10.0.0.5   AD DS / DNS / DHCP
+RVCC-FS1   10.0.0.6   Servidor de Ficheiros
+RVCC-WEB1  10.0.0.7   Servidor WEB + SQL</pre>
+
+        <p>Combinação <code>&lt;pre&gt;&lt;code&gt;</code> para blocos de código:</p>
+        <pre><code>USE rvcclab;
+SELECT Nome, IP, Funcao
+FROM   Maquinas
+WHERE  IP IS NOT NULL
+ORDER BY Nome;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         CITAÇÕES E DIVISORES
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">Citações e Divisores</span>
+
+        <p>O elemento <code>&lt;blockquote&gt;</code> para citações longas:</p>
+        <blockquote>
+            "O princípio do menor privilégio afirma que cada componente de um sistema
+            deve ter acesso apenas às informações e recursos necessários para o seu
+            propósito legítimo."
+            <cite>— Princípio de Segurança OWASP A01</cite>
+        </blockquote>
+
+        <p>O elemento <code>&lt;hr&gt;</code> cria um divisor horizontal:</p>
+        <hr>
+        <p>Conteúdo abaixo do divisor horizontal.</p>
+
+        <p>O <code>&lt;br&gt;</code> força uma quebra de linha:<br>
+        Esta é a linha 2.<br>
+        Esta é a linha 3.</p>
+    </div>
+
+    <!-- ===================================================================
+         PARÁGRAFO COMPLETO — COMBINAÇÃO
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">Exemplo Integrado</span>
+        <h2>Laboratório <abbr title="RVCC — Reconhecimento, Validação e Certificação de Competências">RVCC</abbr>.LAB</h2>
+        <p>
+            O laboratório <strong>RVCC.LAB</strong> é composto por <em>cinco máquinas virtuais</em>
+            num ambiente <mark>Windows Server 2025</mark>. O servidor principal,
+            <strong>RVCC-DC1</strong>, tem endereço IP <code>10.0.0.5</code> e presta os
+            serviços de <abbr title="Active Directory Domain Services">AD&nbsp;DS</abbr>,
+            <abbr title="Domain Name System">DNS</abbr> e
+            <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr>.
+        </p>
+        <p>
+            A memória do servidor web é de 6&nbsp;GB — ou seja,
+            6&nbsp;×&nbsp;1024<sup>3</sup>&nbsp;bytes. A fórmula da capacidade de armazenamento
+            é: C = n<sub>discos</sub>&nbsp;×&nbsp;c<sub>unic</sub>.
+        </p>
+        <hr>
+        <p><small>Documento gerado para demonstração da UC21 — RVCC.LAB &copy; 2026</small></p>
+    </div>
+
+</main>
+
+<footer role="contentinfo">
+    <p>
+        <strong>RVCC.LAB</strong> — UC21 · Formatação de Texto
+        &nbsp;|&nbsp;
+        <a href="index.html">← Voltar à UC21</a>
+        &nbsp;|&nbsp;
+        <a href="ligacoes.html">Próxima: Ligações →</a>
+    </p>
+</footer>
+</body>
+</html>

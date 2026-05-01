@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!--
+    uc21/iframe.html — Frames e iFrames
+    =========================================================
+    UC 21 — Tarefa: Cria páginas com frames e iframes;
+                    utiliza os atributos disponíveis
+    Demonstra: <iframe src>, width/height, title, sandbox,
+               name + target, srcdoc, loading="lazy"
+    Projeto: RVCC.LAB | Autor: Amílcar | Abril 2026
+-->
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frames e iFrames — UC21 | RVCC.LAB</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        /* Layout de dois painéis para demonstrar name+target */
+        .frame-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 1rem;
+            height: 340px;
+        }
+        .frame-nav {
+            background: var(--cor-primaria);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+        }
+        .frame-nav p {
+            color: rgba(255,255,255,.6);
+            font-size:.75rem;
+            margin: 0 0 .5rem;
+        }
+        .frame-nav a {
+            color: rgba(255,255,255,.85);
+            display: block;
+            padding: .4rem .7rem;
+            border-radius: 5px;
+            font-size: .85rem;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,.15);
+        }
+        .frame-nav a:hover { background: var(--cor-acento); color:#fff; }
+        .frame-conteudo {
+            border: 2px solid var(--cor-borda);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .frame-conteudo iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        .iframe-label {
+            background: var(--cor-primaria);
+            color: rgba(255,255,255,.7);
+            font-size: .75rem;
+            padding: .3rem .75rem;
+            border-radius: 5px 5px 0 0;
+        }
+        .iframe-wrap {
+            border: 2px solid var(--cor-borda);
+            border-radius: 0 8px 8px 8px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">🖥️ RVCC<span class="badge-lab">UC21</span></a>
+    <ul class="navbar-nav">
+        <li><a href="index.html">🏠 Início</a></li>
+        <li><a href="formatacao.html">Formatação</a></li>
+        <li><a href="ligacoes.html">Ligações</a></li>
+        <li><a href="multimedia.html">Multimédia</a></li>
+        <li><a href="tabelas_listas.html">Tabelas</a></li>
+        <li><a href="iframe.html" class="ativo">iFrames</a></li>
+        <li><a href="mapa.html">Mapa</a></li>
+    </ul>
+</nav>
+
+<main>
+    <div class="page-header">
+        <h1>Frames e iFrames em HTML</h1>
+        <div class="breadcrumb">
+            <a href="index.html">Início</a> ›
+            <a href="index.html">UC21</a> › Frames e iFrames
+        </div>
+    </div>
+
+    <!-- Nota sobre <frameset> -->
+    <div class="alert alert-info">
+        ℹ️ <strong>Nota:</strong> O elemento <code>&lt;frameset&gt;</code> foi
+        <strong>removido</strong> no HTML5. A abordagem actual são os
+        <code>&lt;iframe&gt;</code> (inline frames) que integram outra página
+        dentro de qualquer local do documento.
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 1 — IFRAME BÁSICO
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">1. iFrame Básico — Embutir Outra Página</span>
+        <p>
+            O atributo <code>src</code> define a URL a carregar; <code>title</code>
+            é obrigatório para acessibilidade (leitores de ecrã).
+        </p>
+
+        <div class="iframe-label">iframe → formatacao.html</div>
+        <div class="iframe-wrap" style="margin-bottom:1rem;">
+            <iframe
+                src="formatacao.html"
+                width="100%"
+                height="280"
+                title="Demonstração da página de formatação de texto — UC21"
+            ></iframe>
+        </div>
+
+        <pre><code>&lt;iframe
+    src="formatacao.html"
+    width="100%"
+    height="280"
+    title="Descrição acessível do conteúdo do iframe"
+&gt;&lt;/iframe&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 2 — ATRIBUTOS DO IFRAME
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">2. Atributos do &lt;iframe&gt;</span>
+
+        <table>
+            <thead>
+                <tr><th>Atributo</th><th>Descrição</th><th>Exemplo</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>src</code></td>
+                    <td>URL do documento a embutir</td>
+                    <td><code>src="pagina.html"</code></td>
+                </tr>
+                <tr>
+                    <td><code>title</code></td>
+                    <td><strong>Obrigatório</strong> para acessibilidade</td>
+                    <td><code>title="Mapa da rede"</code></td>
+                </tr>
+                <tr>
+                    <td><code>width</code> / <code>height</code></td>
+                    <td>Dimensões em píxeis ou percentagem</td>
+                    <td><code>width="100%" height="400"</code></td>
+                </tr>
+                <tr>
+                    <td><code>name</code></td>
+                    <td>Permite usar o iframe como alvo de ligações (<code>target</code>)</td>
+                    <td><code>name="painelPrincipal"</code></td>
+                </tr>
+                <tr>
+                    <td><code>sandbox</code></td>
+                    <td>Restringe o que o iframe pode fazer (segurança)</td>
+                    <td><code>sandbox="allow-scripts allow-same-origin"</code></td>
+                </tr>
+                <tr>
+                    <td><code>loading</code></td>
+                    <td><code>lazy</code> — carregamento diferido (performance)</td>
+                    <td><code>loading="lazy"</code></td>
+                </tr>
+                <tr>
+                    <td><code>srcdoc</code></td>
+                    <td>Conteúdo HTML directamente no atributo</td>
+                    <td><code>srcdoc="&lt;p&gt;Olá!&lt;/p&gt;"</code></td>
+                </tr>
+                <tr>
+                    <td><code>allowfullscreen</code></td>
+                    <td>Permite expandir o iframe para ecrã completo</td>
+                    <td><em>booleano</em></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 3 — IFRAME COM SANDBOX
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">3. iFrame com Sandbox (Segurança)</span>
+        <p>
+            O atributo <code>sandbox</code> aplica restrições de segurança ao conteúdo do iframe.
+            Sem qualquer valor, bloqueia tudo; com valores específicos, permite funcionalidades selectivamente.
+        </p>
+
+        <div class="iframe-label">iframe sandboxed com srcdoc</div>
+        <div class="iframe-wrap" style="margin-bottom:1rem;">
+            <iframe
+                srcdoc="
+                    &lt;style&gt;
+                        body { font-family: sans-serif; padding: 1rem; background:#fff8fc; }
+                        h3   { color: #e91e8c; }
+                        code { background:#eee; padding:.2rem .4rem; border-radius:4px; }
+                    &lt;/style&gt;
+                    &lt;h3&gt;Conteúdo sandboxed&lt;/h3&gt;
+                    &lt;p&gt;Este iframe usa &lt;code&gt;srcdoc&lt;/code&gt; e &lt;code&gt;sandbox&lt;/code&gt;.&lt;/p&gt;
+                    &lt;p&gt;O JavaScript está &lt;strong&gt;bloqueado&lt;/strong&gt; (atributo sandbox sem &lt;em&gt;allow-scripts&lt;/em&gt;).&lt;/p&gt;
+                    &lt;p&gt;Utilizável para exibir conteúdo não confiável de forma segura.&lt;/p&gt;
+                "
+                sandbox
+                width="100%"
+                height="160"
+                title="Demonstração de iframe com sandbox"
+            ></iframe>
+        </div>
+
+        <pre><code>&lt;!-- Sandbox sem valores: bloqueia TUDO (formulários, scripts, pop-ups...) --&gt;
+&lt;iframe src="externo.html" sandbox title="Conteúdo restrito"&gt;&lt;/iframe&gt;
+
+&lt;!-- Sandbox com permissões específicas --&gt;
+&lt;iframe
+    src="externo.html"
+    sandbox="allow-scripts allow-forms allow-same-origin"
+    title="Conteúdo com scripts permitidos"
+&gt;&lt;/iframe&gt;</code></pre>
+    </div>
+
+    <!-- ===================================================================
+         SECÇÃO 4 — NAME + TARGET (Simular Frameset)
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">4. name + target — Usar o iFrame como Destino de Ligações</span>
+        <p>
+            Ao dar um <code>name</code> ao iframe, podemos usar esse nome no atributo
+            <code>target</code> das ligações. Clicar numa ligação abre a página no iframe,
+            simulando o comportamento de um <code>&lt;frameset&gt;</code>.
+        </p>
+
+        <div class="frame-layout">
+            <!-- Painel de navegação (esquerda) -->
+            <nav class="frame-nav" aria-label="Navegação do exemplo">
+                <p>Clique para carregar no iframe ao lado:</p>
+                <!-- target="painelConteudo" aponta para o iframe com name="painelConteudo" -->
+                <a href="formatacao.html" target="painelConteudo">Formatação</a>
+                <a href="ligacoes.html"   target="painelConteudo">Ligações</a>
+                <a href="multimedia.html" target="painelConteudo">Multimédia</a>
+                <a href="tabelas_listas.html" target="painelConteudo">Tabelas</a>
+            </nav>
+
+            <!-- Painel de conteúdo (direita) — o iframe -->
+            <div class="frame-conteudo">
+                <iframe
+                    name="painelConteudo"
+                    src="formatacao.html"
+                    title="Painel de conteúdo — carrega a página seleccionada"
+                    loading="lazy"
+                ></iframe>
+            </div>
+        </div>
+
+        <pre><code>&lt;!-- Painel de navegação --&gt;
+&lt;a href="formatacao.html" target="painelPrincipal"&gt;Formatação&lt;/a&gt;
+&lt;a href="ligacoes.html"   target="painelPrincipal"&gt;Ligações&lt;/a&gt;
+
+&lt;!-- O iframe receberá o conteúdo --&gt;
+&lt;iframe
+    name="painelPrincipal"
+    src="formatacao.html"
+    title="Painel de conteúdo"
+&gt;&lt;/iframe&gt;</code></pre>
+    </div>
+
+    <!-- Navegação entre páginas -->
+    <div class="card" style="text-align:center;">
+        <a href="tabelas_listas.html" class="btn btn-escuro btn-sm">← Tabelas e Listas</a>
+        &nbsp;
+        <a href="mapa.html" class="btn btn-primario btn-sm">Mapa de Imagem →</a>
+    </div>
+
+</main>
+
+<footer role="contentinfo">
+    <p>
+        <strong>RVCC.LAB</strong> — UC21 · Frames e iFrames
+        &nbsp;|&nbsp;
+        <a href="tabelas_listas.html">← Tabelas</a>
+        &nbsp;|&nbsp;
+        <a href="mapa.html">Mapa →</a>
+    </p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<!--
+    uc21/mapa.html — Mapa de Imagem (Image Map)
+    =========================================================
+    UC 21 — Tarefa: Cria mapas de imagem com zonas clicáveis
+    Demonstra: <img usemap>, <map name>, <area shape coords href alt>,
+               shapes: rect, circle, poly
+    Projeto: RVCC.LAB | Autor: Amílcar | Abril 2026
+-->
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Imagem — UC21 | RVCC.LAB</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        /* Tooltip que acompanha o rato */
+        #tooltip {
+            position: fixed;
+            background: #1a1a2e;
+            color: white;
+            padding: .5rem .9rem;
+            border-radius: 6px;
+            font-size: .82rem;
+            pointer-events: none;
+            display: none;
+            z-index: 9999;
+            max-width: 240px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.3);
+            border-left: 3px solid #e91e8c;
+        }
+        #tooltip strong { color: #e91e8c; }
+
+        /* Imagem do mapa — responsiva */
+        .mapa-img-wrap {
+            overflow-x: auto;
+            border: 2px solid var(--cor-borda);
+            border-radius: 8px;
+            background: #f4f6f9;
+            padding: .5rem;
+            display: inline-block;
+            max-width: 100%;
+        }
+        .mapa-img-wrap img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Painel de info ao clicar */
+        #painel-info {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid var(--cor-acento);
+            padding: 1.25rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,.1);
+        }
+        #painel-info h3 { color: var(--cor-acento); margin: 0 0 .5rem; }
+        #painel-info dl { margin: 0; }
+        #painel-info dt { font-weight: 600; color: #555; font-size: .85rem; }
+        #painel-info dd { margin: 0 0 .4rem 0; color: #333; }
+    </style>
+</head>
+<body>
+
+<!-- Tooltip global -->
+<div id="tooltip" role="tooltip"></div>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">🖥️ RVCC<span class="badge-lab">UC21</span></a>
+    <ul class="navbar-nav">
+        <li><a href="index.html">🏠 Início</a></li>
+        <li><a href="formatacao.html">Formatação</a></li>
+        <li><a href="ligacoes.html">Ligações</a></li>
+        <li><a href="multimedia.html">Multimédia</a></li>
+        <li><a href="tabelas_listas.html">Tabelas</a></li>
+        <li><a href="iframe.html">iFrames</a></li>
+        <li><a href="mapa.html" class="ativo">Mapa</a></li>
+    </ul>
+</nav>
+
+<main>
+    <div class="page-header">
+        <h1>Mapa de Imagem — Topologia de Rede</h1>
+        <div class="breadcrumb">
+            <a href="index.html">Início</a> ›
+            <a href="index.html">UC21</a> › Mapa de Imagem
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         EXPLICAÇÃO
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">O que é um Mapa de Imagem?</span>
+        <p>
+            Um <strong>mapa de imagem</strong> define zonas clicáveis numa imagem.
+            É composto por três elementos:
+        </p>
+        <ul class="lista-std">
+            <li>
+                <code>&lt;img usemap="#nomeMapa"&gt;</code> — A imagem associada ao mapa
+            </li>
+            <li>
+                <code>&lt;map name="nomeMapa"&gt;</code> — Define o mapa (o nome deve
+                corresponder ao valor de <code>usemap</code>)
+            </li>
+            <li>
+                <code>&lt;area shape coords href alt&gt;</code> — Cada zona clicável
+                dentro do mapa
+            </li>
+        </ul>
+        <p style="margin-bottom:0;">
+            <strong>Passe o rato</strong> sobre os equipamentos no diagrama abaixo
+            para ver uma tooltip; <strong>clique</strong> para ver os detalhes.
+        </p>
+    </div>
+
+    <!-- ===================================================================
+         MAPA DE IMAGEM — TOPOLOGIA DA REDE RVCC.LAB
+         As coordenadas correspondem às caixas no ficheiro assets/rede.svg
+         (viewBox 0 0 900 520, mesmo quando redimensionado via CSS)
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">Mapa de Imagem Interactivo — Rede RVCC.LAB</span>
+
+        <div class="mapa-img-wrap">
+            <!--
+                usemap="#mapaRede" — associa esta imagem ao <map name="mapaRede">
+                Nota: para os <area> funcionarem, a imagem não pode ser redimensionada
+                por CSS sem resetar as coordenadas. Usamos width/height fixos.
+            -->
+            <img
+                src="../assets/rede.svg"
+                usemap="#mapaRede"
+                width="900"
+                height="520"
+                alt="Diagrama de topologia de rede do laboratório RVCC.LAB — clique num equipamento para ver detalhes"
+                id="imgRede"
+            >
+        </div>
+
+        <!-- Painel de informação que aparece ao clicar numa área -->
+        <div id="painel-info" role="region" aria-live="polite">
+            <h3 id="info-nome">—</h3>
+            <dl>
+                <dt>IP</dt>          <dd id="info-ip">—</dd>
+                <dt>Função</dt>       <dd id="info-funcao">—</dd>
+                <dt>Sistema Op.</dt> <dd id="info-so">—</dd>
+                <dt>Hardware</dt>    <dd id="info-hw">—</dd>
+            </dl>
+            <button
+                class="btn btn-secundario btn-sm"
+                onclick="document.getElementById('painel-info').style.display='none';"
+                style="margin-top:.75rem;">
+                ✖ Fechar
+            </button>
+        </div>
+
+        <!--
+            ================================================================
+            MAPA DE IMAGEM
+            Coordenadas (baseadas no viewBox "0 0 900 520" do SVG):
+              shape="rect" coords="x1,y1,x2,y2"   — retângulo
+              shape="circle" coords="cx,cy,r"      — círculo
+              shape="poly" coords="x1,y1,x2,y2,..." — polígono
+            ================================================================
+        -->
+        <map name="mapaRede">
+
+            <!-- RVCC-DC1 (rect: 50,80 → 240,170) -->
+            <area
+                shape="rect"
+                coords="50,80,240,170"
+                href="#painel-info"
+                alt="RVCC-DC1 — Controlador de Domínio (10.0.0.5)"
+                title="RVCC-DC1 — AD DS / DNS / DHCP"
+                data-nome="RVCC-DC1"
+                data-ip="10.0.0.5"
+                data-funcao="AD DS | DNS | DHCP"
+                data-so="Windows Server 2025 DataCenter"
+                data-hw="4 GB RAM | 4 cores | 1× HDD Dinâmico 80 GB"
+            >
+
+            <!-- RVCC-FS1 (rect: 50,330 → 240,430) -->
+            <area
+                shape="rect"
+                coords="50,330,240,430"
+                href="#painel-info"
+                alt="RVCC-FS1 — Servidor de Ficheiros (10.0.0.6)"
+                title="RVCC-FS1 — Servidor de Ficheiros"
+                data-nome="RVCC-FS1"
+                data-ip="10.0.0.6"
+                data-funcao="Servidor de Ficheiros (partilhas CD$, RH$, CC$)"
+                data-so="Windows Server 2025 DataCenter"
+                data-hw="4 GB RAM | 4 cores | 2× HDD Dinâmico 80 GB"
+            >
+
+            <!-- RVCC-WEB1 (rect: 660,80 → 850,170) -->
+            <area
+                shape="rect"
+                coords="660,80,850,170"
+                href="#painel-info"
+                alt="RVCC-WEB1 — Servidor Web e SQL Server (10.0.0.7)"
+                title="RVCC-WEB1 — IIS 10 + SQL Server 2022"
+                data-nome="RVCC-WEB1"
+                data-ip="10.0.0.7"
+                data-funcao="Servidor Web (IIS 10) + SQL Server 2022"
+                data-so="Windows Server 2025 DataCenter"
+                data-hw="8 GB RAM | 4 cores | 1× HDD Dinâmico 100 GB"
+            >
+
+            <!-- RVCC-WS1 (rect: 660,355 → 850,445) -->
+            <area
+                shape="rect"
+                coords="660,355,850,445"
+                href="#painel-info"
+                alt="RVCC-WS1 — Posto de Trabalho (DHCP)"
+                title="RVCC-WS1 — Posto de Trabalho"
+                data-nome="RVCC-WS1"
+                data-ip="DHCP (rede 10.0.0.0/24)"
+                data-funcao="Posto de Trabalho"
+                data-so="Windows 11 Workstation"
+                data-hw="4 GB RAM | 2 cores | 1× HDD Dinâmico 60 GB"
+            >
+
+            <!-- RVCC-WS2 (rect: 660,223 → 850,308) -->
+            <area
+                shape="rect"
+                coords="660,223,850,308"
+                href="#painel-info"
+                alt="RVCC-WS2 — Posto de Trabalho (DHCP)"
+                title="RVCC-WS2 — Posto de Trabalho"
+                data-nome="RVCC-WS2"
+                data-ip="DHCP (rede 10.0.0.0/24)"
+                data-funcao="Posto de Trabalho"
+                data-so="Windows 11 Workstation"
+                data-hw="4 GB RAM | 2 cores | 1× HDD Dinâmico 60 GB"
+            >
+
+            <!-- Switch central (rect: 330,235 → 570,295) -->
+            <area
+                shape="rect"
+                coords="330,235,570,295"
+                href="#painel-info"
+                alt="SW1-CORE — Switch de 24 portas Gigabit"
+                title="SW1-CORE — 24-Port Gigabit Switch"
+                data-nome="SW1-CORE"
+                data-ip="Gestão: 10.0.0.1"
+                data-funcao="Comutador de rede central do laboratório"
+                data-so="N/A — Hardware de rede"
+                data-hw="24 portas Gigabit Ethernet (1000BASE-T)"
+            >
+
+        </map>
+    </div>
+
+    <!-- ===================================================================
+         CÓDIGO DE REFERÊNCIA
+    =================================================================== -->
+    <div class="card">
+        <span class="demo-label">Estrutura HTML do Mapa de Imagem</span>
+
+        <pre><code>&lt;!-- 1. Imagem com usemap="#nome" --&gt;
+&lt;img
+    src="rede.svg"
+    usemap="#mapaRede"
+    width="900" height="520"
+    alt="Descrição acessível da imagem"
+&gt;
+
+&lt;!-- 2. Definição do mapa (name deve coincidir com usemap) --&gt;
+&lt;map name="mapaRede"&gt;
+
+    &lt;!-- Área rectangular --&gt;
+    &lt;area
+        shape="rect"
+        coords="50,80,240,170"
+        href="dc1.html"
+        alt="RVCC-DC1 — Controlador de Domínio"
+    &gt;
+
+    &lt;!-- Área circular: centro-x, centro-y, raio --&gt;
+    &lt;area
+        shape="circle"
+        coords="450,265,50"
+        href="switch.html"
+        alt="Switch central"
+    &gt;
+
+    &lt;!-- Área poligonal: pares x,y dos vértices --&gt;
+    &lt;area
+        shape="poly"
+        coords="100,100, 200,50, 300,100, 300,200, 100,200"
+        href="zona.html"
+        alt="Zona especial"
+    &gt;
+
+&lt;/map&gt;</code></pre>
+
+        <table style="margin-top:1rem;">
+            <caption>Formas de &lt;area&gt;</caption>
+            <thead>
+                <tr><th>shape</th><th>coords (formato)</th><th>Descrição</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>rect</code></td>
+                    <td><code>x1,y1,x2,y2</code></td>
+                    <td>Retângulo (canto superior-esquerdo, canto inferior-direito)</td>
+                </tr>
+                <tr>
+                    <td><code>circle</code></td>
+                    <td><code>cx,cy,raio</code></td>
+                    <td>Círculo (centro x, centro y, raio em píxeis)</td>
+                </tr>
+                <tr>
+                    <td><code>poly</code></td>
+                    <td><code>x1,y1,x2,y2,…</code></td>
+                    <td>Polígono (pares de coordenadas dos vértices)</td>
+                </tr>
+                <tr>
+                    <td><code>default</code></td>
+                    <td><em>nenhumas</em></td>
+                    <td>Área padrão — cobre toda a imagem</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Navegação entre páginas -->
+    <div class="card" style="text-align:center;">
+        <a href="iframe.html" class="btn btn-escuro btn-sm">← iFrames</a>
+        &nbsp;
+        <a href="../uc22/index.html" class="btn btn-primario btn-sm">UC22 →</a>
+    </div>
+
+</main>
+
+<footer role="contentinfo">
+    <p>
+        <strong>RVCC.LAB</strong> — UC21 · Mapa de Imagem
+        &nbsp;|&nbsp;
+        <a href="iframe.html">← iFrames</a>
+        &nbsp;|&nbsp;
+        <a href="index.html">↑ Início UC21</a>
+    </p>
+</footer>
+
+<!-- JavaScript para tooltip e painel de informação -->
+<script>
+/**
+ * Mapa de Imagem Interactivo
+ * ===========================
+ * Demonstra: passagem de dados-atributo HTML para JavaScript (data-*)
+ * UC21: mapas de imagem | UC22: HTML dinâmico
+ */
+(function () {
+    'use strict';
+
+    const tooltip  = document.getElementById('tooltip');
+    const painel   = document.getElementById('painel-info');
+    const infoNome = document.getElementById('info-nome');
+    const infoIp   = document.getElementById('info-ip');
+    const infoFunc = document.getElementById('info-funcao');
+    const infoSo   = document.getElementById('info-so');
+    const infoHw   = document.getElementById('info-hw');
+
+    // Seleccionar todas as áreas do mapa
+    const areas = document.querySelectorAll('map[name="mapaRede"] area');
+
+    areas.forEach(function (area) {
+
+        // Mostrar tooltip ao entrar na área
+        area.addEventListener('mouseenter', function (e) {
+            tooltip.innerHTML = '<strong>' + area.dataset.nome + '</strong><br>' +
+                                'IP: ' + area.dataset.ip;
+            tooltip.style.display = 'block';
+        });
+
+        // Mover tooltip com o rato
+        area.addEventListener('mousemove', function (e) {
+            tooltip.style.left = (e.clientX + 14) + 'px';
+            tooltip.style.top  = (e.clientY + 14) + 'px';
+        });
+
+        // Esconder tooltip ao sair da área
+        area.addEventListener('mouseleave', function () {
+            tooltip.style.display = 'none';
+        });
+
+        // Clicar: preencher e mostrar o painel de informação
+        area.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            infoNome.textContent = area.dataset.nome;
+            infoIp.textContent   = area.dataset.ip;
+            infoFunc.textContent = area.dataset.funcao;
+            infoSo.textContent   = area.dataset.so;
+            infoHw.textContent   = area.dataset.hw;
+
+            painel.style.display = 'block';
+
+            // Fazer scroll suave para o painel
+            painel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    });
+}());
+</script>
+
+</body>
+</html>
